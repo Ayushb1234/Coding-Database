@@ -1,0 +1,46 @@
+Q. Edit distance problem
+-----------------------------
+
+Approach : solve using DP tabulation method or memoization method
+--------
+
+Code :
+---------
+
+    int minDistance(string word1, string word2) {
+
+        int m = word1.length();
+        int n = word2.length();
+
+        vector<vector<int>> dp(m+1,vector<int>(n+1,0));
+
+        for(int i=0;i<=m;i++) dp[i][0] = i;
+        for(int j=0;j<=n;j++) dp[0][j] = j;
+
+        for(int i=1;i<=m;i++){
+            for(int j=1;j<=n;j++){
+
+                if(word1[i-1]==word2[j-1]){
+                    dp[i][j] = dp[i-1][j-1];
+                }
+                else{
+                    dp[i][j] = 1+min({dp[i-1][j],dp[i][j-1],dp[i-1][j-1]});
+                }
+            }
+        }
+
+
+    return dp[m][n];
+    }
+
+**** steps to solve this: ****
+--------------------------------
+1. Create a vector 2d space
+2. Skip values which is same and increment
+
+Now conditions to check:
+---------------------------
+
+1.Insert -> dp[i][j-1] 
+1.Delete -> dp[i-1][j]
+1.Replace -> dp[i-1[j-1]
